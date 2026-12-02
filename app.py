@@ -1,12 +1,12 @@
 import os
-
 import gradio as gr
 from groq import Groq
 
 
+# Groq API
 client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
-
+# Groq LLM
 def ask_groq(question):
     if not question or question.startswith("Error:"):
         return "Please try speaking again."
@@ -24,7 +24,7 @@ def ask_groq(question):
 
     return response.choices[0].message.content
 
-
+# Speech-to-text
 listen_js = """
 () => new Promise((resolve) => {
     const SpeechRecognition = window.SpeechRecognition
@@ -53,7 +53,7 @@ listen_js = """
 })
 """
 
-
+# Text-to-speech
 speak_js = """
 (text) => {
     if (!text) return;
@@ -68,7 +68,7 @@ speak_js = """
 }
 """
 
-
+# Gradio Interface
 with gr.Blocks() as demo:
     gr.Markdown("# AI Voice Assistant with Groq")
 
@@ -112,3 +112,4 @@ if __name__ == "__main__":
         server_name="0.0.0.0",
         server_port=int(os.environ["PORT"]) if "PORT" in os.environ else None,
     )
+    
